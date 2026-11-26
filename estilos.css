@@ -1,0 +1,221 @@
+:root{
+    --primario: #2b916a;
+    --secundario: #a18c7b;
+    --terciario: #000dff;
+    --texto: black;
+    --textoblanco: white;
+    --verdeoscuro: #16714e;    
+}
+
+body{
+    background-color: var(--primario);
+}
+
+html{
+    font-size: 62.5%;
+}
+section{
+    text-align: center;
+    color: var(--texto);
+    /*height: 2rem;*/
+    font-size: 2rem;
+    padding-bottom: 3rem; /*crea espacio entre título y portada*/
+    
+    
+}
+
+h1{
+    text-align: center;
+    font-size: 5.5rem;
+    color: var(--terciario);
+}
+h2{
+    font-size: 3rem;
+    color: var(--textoblanco);
+    text-align: center;
+}
+h3{
+    font-size: 1.5rem;
+    color: var(--textoblanco);
+    text-align: center;
+}
+h4{
+    font-size: 1.2rem;
+    color: var(--textoblanco);
+}
+p{
+    color: var(--textoblanco);
+    font-size: 1.5rem;
+    margin: 1rem;
+}
+nav{     /*para MÓVILES*/
+    flex-direction: column; /*Transforma la BARRA, un item encima del otro (la columna *apila*)*/
+    background-color: var(--secundario);
+    display: flex; /*fundamental para separar y ordenar los items del nav*/
+    gap: 0.5rem; /*separa los enlaces entre sí*/
+    font-weight: bold;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+a{
+    color: var(--texto);
+    text-decoration: none; /*saca el subrayado de las secciones del nav*/
+    font-size: 2rem;
+    text-align: center; /*Alinea cada item del NAV*/
+}
+
+.seisimagenes{
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 3rem; /*interlineado, separación entre columnas*/
+    margin-top: 2rem;
+}
+
+.tarjeta{ /*añade el borde redondeado a cada imagen*/
+    background-color: var(--verdeoscuro);
+    padding: 4rem 2.5rem; /*tamaño de cada una de mis tarjetas*/
+    border-radius: 1rem;
+    margin: 1rem;
+}
+
+.tarjeta img{ /*ajusta las imagenes de la galeria*/
+    height: 100%; /*ocupa el 100% de la altura disponible de su contenedor padre (.tarjeta)*/
+    width: 100%; /*idem con el ancho, ayuda a mantener la relación 3:2*/
+    display: block; /*elimina huecos indeseados, evita que las imagenes queden desalineadas*/
+    border-radius: 1rem;
+    object-fit: cover; /*para que no se aplasten ni se estiren las fotos de Balcarce cuando sus dimensiones originales no coinciden con el cuadro de la tarjeta.*/
+}
+.sombra{ /*para generar OPACIDAD*/
+    background-color: rgba(0, 0, 0, .5); /*PARA LOGRAR OPACIDAD*/
+    inset: 0;
+    width: 100%;
+    height: 100%;   
+    position: absolute;
+    display: flex;
+    flex-direction: column; /*alinea en columna*/
+    align-items: center; /*alinea en formato vertical*/
+    justify-content: space-between; /*separa ambos textos a la máxima distancia posible*/ 
+    border-radius: inherit; /*hereda los bordes redondeados de .fondo*/
+}
+.fondo{ /*IMAGEN DE FONDO*/
+    background-image: url(../img/panoramica4.jpg);
+    height: 45rem;
+    background-repeat: no-repeat;
+    background-size: cover;
+    justify-content: center;
+    width: 70%;
+    margin: 0 auto; /*para centrar la imagen*/
+    border-radius: 2rem; /*elimina los margenes en punta y los redondea*/
+    background-position: center; /*centra mi imagen*/
+    display: flex;
+    position: relative; /*faltaba para ajustar sombra y fondo a la par*/
+    overflow: hidden;
+}
+.servicios{ /*contenedor PRINCIPAL*/
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /*repeat y () sin espacios entre*/
+    column-gap: 1rem; /*separación entre columnas*/
+    
+}
+
+.nosotros { /*ORIGINAL*/
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    font-size: 1rem;
+    margin: 5rem;
+    
+}
+
+.servicio{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+@media(min-width: 800px){
+    .servicios{display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 1rem; /*separación entre columnas*/
+
+}
+    .seisimagenes{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    nav{
+    justify-content: space-around; /*uno al lado del otro en horizontal*/
+    background-color: var(--secundario);
+    display: flex; /*fundamental para separar y ordenar los items del nav*/
+    gap: 5rem; /*separa los enlaces entre sí*/
+    font-weight: bold;
+    padding: 1rem;
+    margin-top: 2rem;
+    flex-direction: row; /*pasa de columna a  fila(horizontal)*/    
+}
+    .nosotros{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 1rem;
+    }
+
+}
+@media(min-width: 1080px){
+    .servicios{
+    grid-template-columns: repeat(3, 1fr);
+}
+    .seisimagenes{
+        grid-template-columns: repeat(3, 1fr);
+    }
+    /*Aquí no es necesario repetir nav para 1080px*/
+    /*Tampoco es necesario repetir .nosotros para 1080px*/
+}  
+      
+.iconos{
+    color: var(--textoblanco);
+}
+.panoramica{
+    position: top;
+}
+
+.servicio .iconos{ /*ICONOS*/
+    height: 10rem;
+    width: 10rem;
+    background-color: var(--secundario);
+    border-radius: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+.servicio p{ /*p representa al párrafo*/
+    line-height: 2;
+    text-align: center;
+    
+    padding: 0 0.5rem;
+    }
+.campo{
+    margin: 1rem;
+}
+.formulario{
+    background-color: var(--secundario);
+    padding-top: 2rem;
+    color:var(--texto);
+    margin-left: 9rem;
+    margin-right: 9rem;
+    border-radius: 3rem;
+    
+}
+.btn-subir {
+    position: fixed;
+    right: 2.5rem;
+    bottom: 2.5rem;
+    width: 4.8rem;
+    height: 4.8rem;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--secundario);
+    color: var(--textoblanco);
+    font-size: 2.2rem;
+    cursor: pointer;
+    display: none; /* JS lo mostrará cuando bajes en la página */
+    z-index: 100;
+}
+  
