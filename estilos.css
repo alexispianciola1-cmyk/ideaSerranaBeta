@@ -98,7 +98,7 @@ a{
     border-radius: inherit; /*hereda los bordes redondeados de .fondo*/
 }
 .fondo{ /*IMAGEN DE FONDO*/
-    background-image: url(...panoramica4.jpg);
+    background-image: url("panoramica4.jpg");
     height: 45rem;
     background-repeat: no-repeat;
     background-size: cover;
